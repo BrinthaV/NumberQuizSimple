@@ -1,0 +1,104 @@
+.head
+{
+    text-align: center;
+    margin-top: 2px;
+}
+
+#start
+{
+    margin: 20px;
+    width:100%;
+    text-decoration: none;
+    font-size: smaller;
+    height: 60px;
+    background-color: black;
+    border: 2px solid white;
+    border-radius: 12px;
+    padding: 2px;
+    font-weight: bold;
+    font-size: xx-large;
+    margin-top: 20px;
+}
+
+#start:hover
+{
+    cursor: pointer;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0,255,255,0.5);
+}
+
+#choice1, #choice2, #choice3, #choice4, #choice5
+{
+    display: flex;
+    flex-direction: column;
+}
+
+.container
+{
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+#time, #date
+{
+
+    color: blue;
+    font-weight: bolder;
+    font-size: x-large;
+    display:flex;
+    align-content: flex-end;
+    justify-content: flex-end;
+}
+
+.blink
+{
+    font-size: xx-large;
+    text-align: center;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: green;
+    animation: blink 0.5s linear infinite;
+}
+
+@keyframes blink {
+    50%
+    {
+        opacity: 0;
+    }
+    
+}
+
+.socialLinks
+{
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    width: 100%;
+    text-align: center;
+    background-color: grey;
+    border: 5px solid black;
+    color: black;
+}
+
+#countDown
+{
+    display:flex;
+    flex-direction: column;
+    padding: 2px;
+    margin: 0 auto;
+    width: 300px;
+    align-items: center;
+    justify-content: center;
+    justify-content: space-around;
+   /*border: 2px solid white;*/
+   
+  margin-bottom: 1rem;
+    
+}
+
+#ans1, #ans2, #ans3, #ans4, #ans5
+{
+    border: 2px solid wheat; 
+    width: 120px; 
+    cursor: pointer;
+}

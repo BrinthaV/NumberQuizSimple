@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-bg-dark p-3">
+    <div id="countDown">
+        <div id="timeCount">Minutes : Seconds</div>
+        <div id="timer">02 : 00</div>
+        <button id="textStart">START</button>
+    </div>
+    <div id="questions" class="container border-teritory">
+        <div id="container" class="container">
+            <div>
+                <p class="question1 fs-5">1. 3, 5, 11, 14, 17, 21</p>
+            </div>
+            <div id="choice1">
+                <label><input type="radio" name="1" id="1" value="a"> 21</label>
+                <label><input type="radio" name="1" id="1" value="b"> 17</label>
+                <label><input type="radio" name="1" id="1" value="c"> 14</label>
+                <label><input type="radio" name="1" id="1" value="d"> 3</label>
+                <button id="ans1" onclick="checkAnswer(this.id)" disabled>Check Answer</button>
+            </div>
+            <small id="answer1">
+            </small>
+            <hr>
+        </div>
+
+        <div id="container" class="container">
+            <div>
+                <p class="question2 fs-5">2. 8, 27, 64, 100, 125, 216, 343</p>
+            </div>
+            <div id="choice2">
+                <label><input type="radio" name="2" id="a" value="a"> 27</label>
+                <label><input type="radio" name="2" id="b" value="b"> 100</label>
+                <label><input type="radio" name="2" id="c" value="c"> 125</label>
+                <label><input type="radio" name="2" id="d" value="d"> 343</label>
+                <button id="ans2" onclick="checkAnswer(this.id)" disabled>Check Answer</button>
+            </div>
+            <small id="answer2">
+            </small>
+            <hr>
+        </div>
+
+        <div id="container" class="container">
+            <div>
+                <p class="question3 fs-5">3. 10, 25, 45, 54, 60, 75, 80</p>
+            </div>
+            <div id="choice3">
+                <label><input type="radio" name="3" id="a" value="a"> 10</label>
+                <label><input type="radio" name="3" id="b" value="b"> 45</label>
+                <label><input type="radio" name="3" id="c" value="c"> 54</label>
+                <label><input type="radio" name="3" id="d" value="d"> 75</label>
+                <button id="ans3" onclick="checkAnswer(this.id)" disabled>Check Answer</button>
+            </div>
+            <small id="answer3">
+            </small>
+            <hr>
+        </div>
+
+        <div id="container" class="container">
+            <div>
+                <p class="question4 fs-5">4. 396, 462, 572, 427, 671, 264</p>
+            </div>
+            <div id="choice4">
+                <label><input type="radio" name="4" id="a" value="a"> 396</label>
+                <label><input type="radio" name="4" id="b" value="b"> 427</label>
+                <label><input type="radio" name="4" id="c" value="c"> 671</label>
+                <label><input type="radio" name="4" id="d" value="d"> 264</label>
+                <button id="ans4" onclick="checkAnswer(this.id)" disabled>Check Answer</button>
+            </div>
+            <small id="answer4">
+            </small>
+            <hr>
+        </div>
+
+        <div id="container" class="container">
+            <div>
+                <p class="question5 fs-5">5. 6, 9, 15, 21, 24, 28, 30</p>
+            </div>
+            <div id="choice5">
+                <label><input type="radio" name="5" id="a" value="a"> 28</label>
+                <label><input type="radio" name="5" id="b" value="b"> 21</label>
+                <label><input type="radio" name="5" id="c" value="c"> 24</label>
+                <label><input type="radio" name="5" id="d" value="d"> 30</label>
+                <button id="ans5" onclick="checkAnswer(this.id)" disabled>Check Answer</button>
+            </div>
+            <small id="answer5"> 
+            </small>
+            <hr>
+        </div>
+        <div>
+            <button type="submit" class="submit" id="submit" onclick="validate()">SUBMIT</button>
+        </div>
+       
+    </div>
+    <div id="greeting" class="blink"><marquee>Congratulation!!!!</marquee></div>
+    <div id="lost" class="blink" style="color:red">You Lost!!!!</div>
+    <script>
+        
+        
+        window.addEventListener('load',function(){
+            document.getElementById("questions").style.display="none";
+            document.getElementById("greeting").style.display="none";
+            document.getElementById("lost").style.display="none";
+            //disableRadioButton();
+        });
+
+        function disableRadioButton(){
+            const radioButtons = document.querySelectorAll('#choice1, #choice2, #choice3, #choice4, #choice5');//, #choice2, #choice3, #choice4, #choice5');
+            document.getElementById('greeting').style.display="none";
+            radioButtons.forEach(elements => {
+                let radioBtn = elements.querySelectorAll('input, button');
+                console.log("radioBtn>"+radioBtn.length)
+                for (i = 0; i < radioBtn.length; i++) {
+                    radioBtn.forEach(e => {
+                        e.disabled=true;
+                    });
+                }
+            });
+        }
+
+        function enableRadioButtons(){
+            const radioButtons = document.querySelectorAll('#choice1, #choice2, #choice3, #choice4, #choice5');//, #choice2, #choice3, #choice4, #choice5');
+            document.getElementById('greeting').style.display="none";
+            radioButtons.forEach(elements => {
+                let radioBtn = elements.querySelectorAll('input, button');
+                for (i = 0; i < radioBtn.length; i++) {
+                    radioBtn.forEach(e => {
+                        e.disabled=false;
+                    });
+                }
+            });
+        }
+
+        function checkSelection(){
+            let flag = false;
+            const radioButtons = document.querySelectorAll('#choice1, #choice2, #choice3, #choice4, #choice5');//, #choice2, #choice3, #choice4, #choice5');
+            const selectArrayValue = [];
+            radioButtons.forEach(elements => {
+                let radioBtn = elements.querySelectorAll('input');
+                    radioBtn.forEach(e => {
+                        if(e.checked){
+                            selectArrayValue.push(e.value);
+                            console.log(e.value);
+                            flag = true;
+                        }                       
+                    });
+            });
+            console.log("selectArrayValue>>>"+selectArrayValue)
+            return selectArrayValue;
+        }
+
+        function enableCheckAnswerButton()
+        {
+            const choices = document.querySelectorAll('#choice1, #choice2, #choice3, #choice4, #choice5');//, #choice2, #choice3, #choice4, #choice5');
+            console.log("choices>>"+choices.length);
+            choices.forEach(elements => {
+                console.log("enable Check Answer Button");
+                elements.querySelector('button').disabled=false;
+            });
+        }
+
+        function disableCheckAnswerButton()
+        {
+            const choices = document.querySelectorAll('#choice1, #choice2, #choice3, #choice4, #choice5');//, #choice2, #choice3, #choice4, #choice5');
+            console.log("choices>>"+choices.length);
+            choices.forEach(elements => {
+                console.log("disable Check Answer Button");
+                elements.querySelector('button').disabled=true;
+            });
+        }
+
+        /*function checkSelectedRadioButtonsBeforeDisable(){
+            const radioButtons = document.querySelectorAll('#choice1, #choice2, #choice3, #choice4, #choice5');//, #choice2, #choice3, #choice4, #choice5');
+            const selectArrayValue = [];
+            radioButtons.forEach(elements => {
+                let radioBtn = elements.querySelectorAll('input');
+                    radioBtn.forEach(e => {
+                        if(e.checked){
+                            selectArrayValue.push(e.value);
+                            console.log(e.value);
+                            flag = true;
+                        }                       
+                    });
+            });
+        }*/
+        document.getElementById('textStart').addEventListener('click',function(){
+            document.getElementById('countDown').style.display="flex";
+            //document.getElementById('greeting').style.display="flex";
+            document.getElementById("questions").style.display="flex";
+            //enableRadioButtons();
+        });
+
+
+        const timerDisplay = document.getElementById("timer");
+        const startButton = document.getElementById("textStart");
+
+        let countdown;
+        let timeLeft = 120; // 2 minutes in seconds
+
+        function formatTime(seconds) {
+        const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const secs = String(seconds % 60).padStart(2, "0");
+        return `${mins}:${secs}`;
+        }
+
+        function updateTimer() {
+            timerDisplay.textContent = formatTime(timeLeft);
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                console.log("TimeOver");                
+                alert("Time up!!! Validating your Answers!");
+                
+                let allBtn = document.querySelectorAll('button')
+                allBtn.forEach(ele =>{
+                    ele.disabled=true;
+                })
+                
+                validate();
+            } else {
+                timeLeft--;
+            }
+        }
+
+        startButton.addEventListener("click", () => {
+            clearInterval(countdown);
+            timeLeft = 120;
+            updateTimer();
+            countdown = setInterval(updateTimer, 1000);
+        });
+
+
+        function validate()
+        {
+            const ansArray = ["c","b","c","b","a"];
+            let flag = false;
+            let selectArray = [];
+            selectArray = checkSelection();
+            console.log("selectArray>>"+selectArray);
+            
+            // If length is not equal
+            if (ansArray.length != selectArray.length)
+            {
+                    alert("All questions not answered")
+                
+            }else{
+                if(JSON.stringify(ansArray) === JSON.stringify(selectArray))
+                {
+                    console.log("true");
+                    flag = true;
+                }
+                
+            }
+            console.log("flag>>"+flag);
+            if(flag)
+            {
+                console.log("congrats");
+                document.getElementById("lost").style.display="none";
+                document.getElementById("greeting").style.display="flex";
+                document.getElementById("greeting").style.alignItems="center";
+            }else{
+                console.log("lost");
+                document.getElementById("lost").style.display="flex";
+                document.getElementById("greeting").style.display="none";
+            }
+            enableCheckAnswerButton();
+            
+        }
+        
+        function checkAnswer(idValue)
+        {
+            console.log("idValue>>"+idValue);
+            if(idValue === "ans1"){   
+                document.getElementById("answer1").innerHTML = "Ans: Option 'c' - Even Number";
+            }else if(idValue === "ans2"){   
+                document.getElementById("answer2").innerHTML = "Ans: Option 'b' - Cube Root";
+            }else if(idValue === "ans3"){   
+                document.getElementById("answer3").innerHTML = "Ans: Option 'c' - Divisible by 5";
+            }else if(idValue === "ans4"){   
+                document.getElementById("answer4").innerHTML = "Ans: Option 'b' - the middle digit is the sum of first and third digit";
+            }else if(idValue === "ans5"){   
+                document.getElementById("answer5").innerHTML = "Ans: Option 'a' - A multiple of 3";
+            }
+        }
+        
+</script>
+<script src="index.js"></script>
+</body>
+</html>

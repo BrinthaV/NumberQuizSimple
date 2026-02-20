@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Check</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cssgenerator.org/border-radius-css-generator.html">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<body class="text-bg-dark p-3" onload="setInterval(displayTime,1)">
+    
+    <div class="main-container">
+        <div class="head">
+            <h1>Welcome to the Number Quiz</h1>
+            <a href="questions.html" id="start" target="iframe_target">TAKE TEST</a>
+        </div>
+
+        <div id="date"></div>
+        <div id="time"></div>
+
+        <iframe src="quizInfo.html" name="iframe_target"  height="800vh" width="100%"></iframe>
+    </div>
+    
+    
+    <hr>
+    <footer>
+        <div class="socialLinks">
+            <div>
+                <i class="fa-brands fa-youtube" style ="font-size: 30px;"></i>
+                <div class="counter" data-target="90000">0</div>
+                <small>Subscribers</small>
+            </div>
+            <div>
+                <i class="fa-brands fa-facebook" style ="font-size: 20px;"></i>
+                <div class="counter" data-target="18000">0</div>
+                <small>Followers</small>
+            </div>
+            <div>
+                <i class="fa-brands fa-twitter" style ="font-size: 30px;"></i>
+                <div class="counter" data-target="30000">0</div>
+                <small>Followers</small>
+            </div>
+            <div>
+                <i class="fa-brands fa-instagram" style ="font-size: 30px;"></i>
+                <div class="counter" data-target="12000">0</div>
+                <small>Followers</small>
+            </div>
+            <div>
+                <i class="fa-brands fa-linkedin" style ="font-size: 30px;"></i>
+                <div class="counter" data-target="10000">0</div>
+                <small>Connections</small>
+            </div>
+        </div>
+
+    </footer>
+    <script src="index.js"></script>
+</body>
+</html>
